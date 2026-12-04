@@ -30,12 +30,29 @@ section{padding:65px 0}.section-head{margin-bottom:25px}.section-head h2{font-si
 
 @media(max-width:850px){.nav{padding:12px 0;flex-wrap:wrap}.brand{font-size:15px}nav{order:3;width:100%;overflow:auto;gap:17px;padding:5px 0}nav a{white-space:nowrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hero{padding:62px 0 52px}.grid,.two-col,.about-grid{grid-template-columns:1fr}.banner{align-items:flex-start;flex-direction:column}section{padding:52px 0}.card{min-height:190px}}
+
+/* Colorful book categories and dropdown */
+.nav-dropdown{position:relative}.nav-book-button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:8px 2px}.nav-book-button:hover,.nav-book-button[aria-expanded="true"]{color:var(--cyan)}
+.books-dropdown{position:absolute;top:calc(100% + 13px);left:0;z-index:50;width:245px;padding:8px;background:#14243a;border:1px solid #38516d;border-radius:14px;box-shadow:0 16px 38px #0008}
+.books-dropdown[hidden]{display:none}.books-dropdown button{display:block;width:100%;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:var(--text);text-align:left;font:600 13px/1.35 system-ui;cursor:pointer}.books-dropdown button:hover{background:#25445b;color:#75ead9}
+.book-category-panel{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 22px}
+.book-category-chip{border:1px solid #3a536e;border-radius:999px;padding:9px 14px;background:#15243a;color:#dceaff;font:600 12px system-ui;cursor:pointer;transition:.2s}
+.book-category-chip:hover,.book-category-chip.active{background:linear-gradient(110deg,#167f83,#4059a8);border-color:#70e3d4;color:white;box-shadow:0 5px 18px #1b9c9850}
+#bookGrid .card{position:relative;overflow:hidden;background:linear-gradient(145deg,#182d48,#17213a 70%,#242344);border-color:#344c70}
+#bookGrid .card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#55e0ce,#648cff,#bd83ef,#ffbf69)}
+#bookGrid .card:nth-child(5n+1) .icon{color:#72e5d5}#bookGrid .card:nth-child(5n+2) .icon{color:#a995ff}#bookGrid .card:nth-child(5n+3) .icon{color:#ffbd72}
+#bookGrid .tag{color:#8de9dc}
+#bookEmpty{display:none;padding:28px;text-align:center;border:1px dashed #52708e;border-radius:15px;background:#14243a;color:#c7d8ee}
+#bookEmpty strong{display:block;color:#fff;font-size:18px;margin-bottom:5px}
+@media(max-width:850px){.nav-dropdown{order:0}.books-dropdown{left:auto;right:-95px;top:calc(100% + 8px)}}
+@media(max-width:560px){.books-dropdown{position:fixed;top:125px;left:4%;right:4%;width:92%;max-height:65vh;overflow:auto}.book-category-chip{padding:8px 10px;font-size:11px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark" aria-label="Free Digital Book and AI Future logo">✦</span> Free Digital Book <span class="amp">&</span> AI Future</a>
-<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#books">Books</a><a href="#tools">AI Tools</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main navigation"><a href="#home">Home</a><div class="nav-dropdown"><button class="nav-book-button" id="booksMenuButton" type="button" aria-expanded="false" aria-controls="booksDropdown">Books <span>▾</span></button><div class="books-dropdown" id="booksDropdown" hidden><button type="button" data-book-category="all">📚 All Books / সব বই</button><button type="button" data-book-category="digital">📘 Digital Books / ডিজিটাল বুক</button><button type="button" data-book-category="ai">🤖 AI Future Books / এআই ফিউচার বুক</button><button type="button" data-book-category="islamic">🕌 Islamic Books / ইসলামিক বুক</button><button type="button" data-book-category="story">📖 Story Books / গল্পের বই</button><button type="button" data-book-category="learning">🎓 Educational Books / শিক্ষণীয় বই</button></div></div><a href="#tools">AI Tools</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <button class="lang" id="langBtn" type="button" aria-label="Switch language">বাংলা</button>
 </div></header>
 <section class="marketplace" aria-label="Marketplace categories"><div class="wrap"><div class="marketplace-head"><h2 class="en">Explore Marketplace</h2><h2 class="bn block">মার্কেটপ্লেস বিভাগসমূহ</h2><p class="en">Choose a category to explore</p><p class="bn">আপনার পছন্দের বিভাগ বেছে নিন</p></div><div class="category-grid">
@@ -57,12 +74,13 @@ section{padding:65px 0}.section-head{margin-bottom:25px}.section-head h2{font-si
 <div class="actions"><a class="btn en" href="#books">Explore Free Books</a><a class="btn bn block" href="#books">বিনামূল্যে বই দেখুন</a><a class="btn secondary en" href="#tools">Explore AI Tools</a><a class="btn secondary bn block" href="#tools">AI টুল দেখুন</a></div>
 </div></section>
 <section id="books"><div class="wrap"><div class="section-head"><div class="eyebrow">THE DIGITAL LIBRARY</div><h2 class="en">Free Digital Books</h2><h2 class="bn block">বিনামূল্যে ডিজিটাল বই</h2><p class="en">Learning resources for curious minds. Download links will appear when each book is published.</p><p class="bn block">জানতে আগ্রহী পাঠকদের জন্য শেখার উপকরণ। বই প্রকাশিত হলে ডাউনলোড লিংক যোগ করা হবে।</p></div>
+<div class="book-category-panel" aria-label="Book categories"><button class="book-category-chip active" type="button" data-book-category="all">📚 সব বই</button><button class="book-category-chip" type="button" data-book-category="digital">📘 ডিজিটাল বুক</button><button class="book-category-chip" type="button" data-book-category="ai">🤖 এআই ফিউচার বুক</button><button class="book-category-chip" type="button" data-book-category="islamic">🕌 ইসলামিক বুক</button><button class="book-category-chip" type="button" data-book-category="story">📖 গল্পের বই</button><button class="book-category-chip" type="button" data-book-category="learning">🎓 শিক্ষণীয় বই</button></div>
 <input class="searchbar" id="bookSearch" type="search" placeholder="Search books by title or topic..." aria-label="Search books">
 <div class="grid" id="bookGrid">
-<article class="card searchable-book"><div class="icon">📘</div><span class="tag">AI • BEGINNER</span><h3>AI Future: A Beginner’s Guide</h3><p>Understand artificial intelligence, everyday uses and the skills shaping tomorrow.</p><span class="more">Coming soon</span></article>
-<article class="card searchable-book"><div class="icon">🤖</div><span class="tag">AI AGENTS</span><h3>Build Your First AI Agent</h3><p>A practical introduction to AI agents, workflows and task automation.</p><span class="more">Coming soon</span></article>
-<article class="card searchable-book"><div class="icon">🌐</div><span class="tag">DIGITAL SKILLS</span><h3>Start Your Digital Journey</h3><p>Learn the foundations of online tools, digital creativity and responsible growth.</p><span class="more">Coming soon</span></article>
-</div><p class="tool-note en">Books will be added here as downloadable files after publication.</p><p class="tool-note bn block">বই প্রকাশের পর এখানে ডাউনলোড করার ব্যবস্থা যোগ করা হবে।</p>
+<article class="card searchable-book" data-category="ai"><div class="icon">📘</div><span class="tag">AI • BEGINNER</span><h3>AI Future: A Beginner’s Guide</h3><p>Understand artificial intelligence, everyday uses and the skills shaping tomorrow.</p><span class="more">Coming soon</span></article>
+<article class="card searchable-book" data-category="ai"><div class="icon">🤖</div><span class="tag">AI AGENTS</span><h3>Build Your First AI Agent</h3><p>A practical introduction to AI agents, workflows and task automation.</p><span class="more">Coming soon</span></article>
+<article class="card searchable-book" data-category="learning"><div class="icon">🌐</div><span class="tag">DIGITAL SKILLS</span><h3>Start Your Digital Journey</h3><p>Learn the foundations of online tools, digital creativity and responsible growth.</p><span class="more">Coming soon</span></article>
+</div><div id="bookEmpty" role="status"><strong>এই বিভাগে এখনো বই আপলোড করা হয়নি</strong>শিগগিরই এই ক্যাটাগরিতে বই যোগ করা হবে।</div><p class="tool-note en">Books will be added here as downloadable files after publication.</p><p class="tool-note bn block">বই প্রকাশের পর এখানে ডাউনলোড করার ব্যবস্থা যোগ করা হবে।</p>
 </div></section>
 <section id="tools"><div class="wrap"><div class="section-head"><div class="eyebrow">TOOLS & RESOURCES</div><h2 class="en">Explore AI Tools</h2><h2 class="bn block">AI টুলস আবিষ্কার করুন</h2><p class="en">Visit official websites to learn about popular tools. Availability and pricing are controlled by each provider.</p><p class="bn block">জনপ্রিয় টুল সম্পর্কে জানতে তাদের অফিসিয়াল ওয়েবসাইট দেখুন। ব্যবহার ও মূল্য নির্ধারণ করে সংশ্লিষ্ট প্রতিষ্ঠান।</p></div>
 <input class="searchbar" id="toolSearch" type="search" placeholder="Search AI tools..." aria-label="Search AI tools">
@@ -91,7 +109,15 @@ const langBtn=document.getElementById('langBtn');
 langBtn.addEventListener('click',()=>{document.body.classList.toggle('bengali');const isBn=document.body.classList.contains('bengali');langBtn.textContent=isBn?'English':'বাংলা';document.documentElement.lang=isBn?'bn':'en';});
 document.getElementById('year').textContent=new Date().getFullYear();
 function addSearch(inputId,cardSelector){const input=document.getElementById(inputId);input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();document.querySelectorAll(cardSelector).forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q);});});}
-addSearch('bookSearch','.searchable-book');addSearch('toolSearch','.searchable-tool');
+addSearch('toolSearch','.searchable-tool');
+let selectedBookCategory='all';
+function filterBooks(category){selectedBookCategory=category;const query=document.getElementById('bookSearch').value.trim().toLowerCase();let visible=0;document.querySelectorAll('.searchable-book').forEach(card=>{const categoryMatch=category==='all'||card.dataset.category===category;const queryMatch=card.textContent.toLowerCase().includes(query);card.hidden=!(categoryMatch&&queryMatch);if(!card.hidden)visible++;});document.getElementById('bookEmpty').style.display=visible?'none':'block';document.querySelectorAll('[data-book-category]').forEach(button=>{if(button.classList.contains('book-category-chip'))button.classList.toggle('active',button.dataset.bookCategory===category);});}
+document.querySelectorAll('[data-book-category]').forEach(button=>button.addEventListener('click',()=>{filterBooks(button.dataset.bookCategory);const menu=document.getElementById('booksDropdown');menu.hidden=true;document.getElementById('booksMenuButton').setAttribute('aria-expanded','false');document.getElementById('books').scrollIntoView({behavior:'smooth'});}));
+document.getElementById('bookSearch').addEventListener('input',()=>filterBooks(selectedBookCategory));
+const booksMenuButton=document.getElementById('booksMenuButton');const booksDropdown=document.getElementById('booksDropdown');
+booksMenuButton.addEventListener('click',()=>{booksDropdown.hidden=!booksDropdown.hidden;booksMenuButton.setAttribute('aria-expanded',String(!booksDropdown.hidden));});
+document.addEventListener('click',event=>{if(!event.target.closest('.nav-dropdown')){booksDropdown.hidden=true;booksMenuButton.setAttribute('aria-expanded','false');}});
+
 </script>
 </body>
 </html>
