@@ -193,7 +193,7 @@ function setSiteLanguage(isBn){
  const year=document.getElementById('bookSearch');if(year)year.placeholder=isBn?'বইয়ের নাম বা বিষয় লিখে খুঁজুন...':'Search books by title or topic...';
  const ts=document.getElementById('toolSearch');if(ts)ts.placeholder=isBn?'এআই টুল খুঁজুন...':'Search AI tools...';
 }
-langBn.addEventListener('click',()=>setSiteLanguage(true));langEn.addEventListener('click',()=>setSiteLanguage(false));setSiteLanguage(true);
+langBn.addEventListener('click',()=>setSiteLanguage(true));langEn.addEventListener('click',()=>setSiteLanguage(false));setSiteLanguage(false);
 document.getElementById('year').textContent=new Date().getFullYear();
 function addSearch(inputId,cardSelector){const input=document.getElementById(inputId);input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();document.querySelectorAll(cardSelector).forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q);});});}
 addSearch('toolSearch','.searchable-tool');
