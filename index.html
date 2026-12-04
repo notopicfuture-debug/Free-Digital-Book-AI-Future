@@ -87,12 +87,27 @@ header nav{order:3;display:flex;justify-content:center;flex-wrap:wrap;width:100%
 @media(max-width:850px){header .nav{padding:12px 0;gap:10px}header .brand{width:min(100%,460px);min-height:80px;font-size:17px}header .brand::after{font-size:112px}header nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;gap:17px;padding:5px 0}header nav a{white-space:nowrap}}
 @media(max-width:560px){header .brand{width:100%;min-height:72px;font-size:14px;padding:8px 10px}header .brand::after{font-size:92px}header .language-switch{width:min(100%,270px);min-height:44px}header .language-option{font-size:14px;padding:8px 10px}header .language-divider span{width:10px}header nav{gap:15px}}
 
+
+/* Read Easy marketplace additions */
+.upload-hero{padding:24px 0;background:linear-gradient(120deg,#123b45,#202e54);border-block:1px solid #31556a}
+.upload-hero-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.upload-hero h2{margin:0 0 5px;font-size:clamp(20px,3vw,28px)}.upload-hero p{margin:0;color:#c3d2e5}
+.upload-open{border:0;border-radius:12px;padding:13px 20px;background:var(--cyan);color:#08201f;font:800 15px system-ui;cursor:pointer;box-shadow:0 6px 20px #0003}
+.course-strip{background:linear-gradient(120deg,#172b43,#18233c);border:1px solid var(--line);border-radius:17px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.upload-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:14px;background:#020817d9;backdrop-filter:blur(8px)}
+.upload-modal.open{display:flex}.upload-dialog{width:min(720px,100%);max-height:92vh;overflow:auto;background:#101d30;border:1px solid #3b5674;border-radius:20px;box-shadow:0 25px 80px #0009;padding:22px}
+.upload-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.upload-dialog-head h2{margin:0;font-size:23px}.upload-close{border:1px solid var(--line);background:#1a2a40;color:var(--text);border-radius:10px;width:39px;height:39px;font-size:23px;cursor:pointer}
+.upload-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 20px}.upload-type{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:13px;background:#16263c;color:var(--text);cursor:pointer;font:700 14px system-ui}.upload-type span:first-child{font-size:25px}.upload-type small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.upload-type.active{border-color:var(--cyan);background:#1a3946;box-shadow:0 0 0 1px #65e2d055}
+.upload-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.upload-field{display:flex;flex-direction:column;gap:6px}.upload-field.full{grid-column:1/-1}.upload-field label{font-size:13px;color:#c6d5e8;font-weight:700}.upload-field input,.upload-field select,.upload-field textarea{width:100%;padding:11px 12px;border:1px solid #344b68;border-radius:10px;background:#0c1728;color:var(--text);font:14px system-ui;outline:none}.upload-field textarea{min-height:85px;resize:vertical}.upload-field input:focus,.upload-field select:focus,.upload-field textarea:focus{border-color:var(--cyan)}.upload-field input[type=file]{padding:9px}
+.price-choice{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.price-option{padding:13px;border:1px solid var(--line);border-radius:12px;background:#15263b;color:var(--text);cursor:pointer;text-align:center;font-weight:750}.price-option.active{border-color:var(--cyan);background:#173c42}.earning-status{grid-column:1/-1;border:1px solid #3b705f;border-radius:12px;background:#12342e;padding:13px;color:#b8f2d9}.earning-status.paid{border-color:#755b3d;background:#392b1b;color:#ffdfa9}.earning-status strong{display:block;font-size:17px;margin-bottom:3px}.upload-submit{grid-column:1/-1;border:0;border-radius:11px;background:var(--cyan);color:#08201f;padding:13px;font:800 15px system-ui;cursor:pointer}.upload-message{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#173c42;color:#b8f2d9;font-size:13px}.creator-list{display:grid;gap:9px;margin-top:15px}.creator-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#14243a}.creator-item strong{display:block}.creator-item small{color:var(--muted)}
+@media(max-width:560px){.upload-dialog{padding:16px}.upload-types{grid-template-columns:1fr}.upload-form{grid-template-columns:1fr}.upload-field.full,.earning-status,.upload-submit{grid-column:1}.upload-hero-inner{align-items:flex-start}.upload-open{width:100%}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#home" aria-label="Free Digital Book and AI Future Marketplace"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">Free Digital Book <span class="amp">&</span> AI Future <span class="brand-market">Marketplace</span></span></a>
-<nav aria-label="Main navigation"><a href="#home">Home</a><div class="nav-dropdown"><button class="nav-book-button" id="booksMenuButton" type="button" aria-expanded="false" aria-controls="booksDropdown">Books <span>▾</span></button><div class="books-dropdown" id="booksDropdown" hidden><strong class="book-menu-title">Choose book language / বইয়ের ভাষা বেছে নিন</strong><button type="button" data-book-language="bn">🇧🇩 বাংলা বই</button><button type="button" data-book-language="en">🇬🇧 English Books</button></div></div><a href="#tools">AI Tools</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="brand" href="#home" aria-label="Read Easy. Buy Easy."><span class="brand-mark" aria-hidden="true">📚</span><span class="brand-name">Read Easy. <span class="brand-market">Buy Easy.</span></span></a>
+<nav aria-label="Main navigation"><a href="#home">Home</a><div class="nav-dropdown"><button class="nav-book-button" id="booksMenuButton" type="button" aria-expanded="false" aria-controls="booksDropdown">Books <span>▾</span></button><div class="books-dropdown" id="booksDropdown" hidden><strong class="book-menu-title">Choose book language / বইয়ের ভাষা বেছে নিন</strong><button type="button" data-book-language="bn">🇧🇩 বাংলা বই</button><button type="button" data-book-language="en">🇬🇧 English Books</button></div></div><a href="#tools">Translate</a><a href="#products">Digital Products</a><a href="#courses">Courses</a><a href="#upload-center">Upload +</a><a href="#about">About</a></nav>
 <div class="language-switch" role="group" aria-label="Choose website language"><button class="language-option active" id="langBn" type="button" aria-pressed="true">বাংলা</button><span class="language-divider" aria-hidden="true"><span></span><b>⇄</b><span></span></span><button class="language-option" id="langEn" type="button" aria-pressed="false">English</button></div>
 </div></header>
 <section class="marketplace" aria-label="Marketplace categories"><div class="wrap"><div class="marketplace-head"><h2 class="en">Explore Marketplace</h2><h2 class="bn block">মার্কেটপ্লেস বিভাগসমূহ</h2><p class="en">Choose a category to explore</p><p class="bn">আপনার পছন্দের বিভাগ বেছে নিন</p></div><div class="category-grid">
@@ -103,9 +118,10 @@ header nav{order:3;display:flex;justify-content:center;flex-wrap:wrap;width:100%
 <a class="category-tile" href="#books"><span class="category-logo">📖</span><strong>eBooks</strong><small>Digital library</small></a>
 <a class="category-tile" href="#tools"><span class="category-logo">⚡</span><strong>AI Software</strong><small>Smart software</small></a>
 <a class="category-tile" href="#products"><span class="category-logo">🔗</span><strong>Affiliate</strong><small>Recommended</small></a>
-<a class="category-tile" href="#about"><span class="category-logo">🎓</span><strong>AI Learning</strong><small>Learn skills</small></a>
+<a class="category-tile" href="#courses"><span class="category-logo">🎓</span><strong>Online Courses</strong><small>Learn & teach</small></a>
 </div></div></section>
 <main>
+<section class="upload-hero" id="upload-center"><div class="wrap upload-hero-inner"><div><div class="eyebrow">CREATOR CENTER</div><h2>Publish your knowledge. Share your creations.</h2><p>Upload a book, digital product, course, or a book with its course.</p></div><button class="upload-open" type="button" id="openUpload">＋ Upload / আপলোড করুন</button></div></section>
 <section class="hero" id="home"><div class="wrap">
 <div class="eyebrow en">READ • LEARN • BUILD • GROW</div><div class="eyebrow bn block">পড়ুন • শিখুন • তৈরি করুন • এগিয়ে যান</div>
 <h1 class="en">Knowledge for a smarter digital future.</h1><h1 class="bn block">স্মার্ট ডিজিটাল ভবিষ্যতের জন্য জ্ঞান।</h1>
@@ -138,6 +154,7 @@ header nav{order:3;display:flex;justify-content:center;flex-wrap:wrap;width:100%
 <article class="card searchable-tool"><div class="icon">⚙️</div><span class="tag">AUTOMATION</span><h3>Zapier</h3><p>Connect apps and automate repetitive tasks and workflows.</p><a class="more" href="https://zapier.com/" target="_blank" rel="noopener noreferrer">Official website ↗</a></article>
 </div><p class="tool-note">External links open the providers’ official websites. Product names belong to their respective owners.</p>
 </div></section>
+<section id="courses"><div class="wrap"><div class="section-head"><div class="eyebrow">LEARN • TEACH • GROW</div><h2>Online Courses</h2><p>Buy courses, learn at your own pace, and publish your own lessons.</p></div><div class="course-strip"><div><h3 style="margin:0 0 5px">Learn a new skill or become a course creator</h3><p style="margin:0;color:var(--muted)">Video lessons, PDFs, audio and downloadable learning materials.</p></div><button class="upload-open" type="button" id="courseUpload">＋ Upload a Course</button></div></div></section>
 <section id="products"><div class="wrap"><div class="section-head"><div class="eyebrow">SHOP & DISCOVER</div><h2 class="en">Digital Products</h2><h2 class="bn block">ডিজিটাল পণ্য</h2><p class="en">Discover eBooks, AI software, online services, templates and digital learning resources. Verified offers and affiliate links will be added when available.</p><p class="bn block">ই-বুক, এআই সফটওয়্যার, অনলাইন সেবা, টেমপ্লেট এবং ডিজিটাল শিক্ষাসামগ্রী আবিষ্কার করুন। যাচাই করা অফার ও অ্যাফিলিয়েট লিংক পাওয়া গেলে যোগ করা হবে।</p></div>
 <div class="two-col">
 <div class="group-box"><h3>🇧🇩 Bangladesh</h3><div class="mini-item"><h4>Digital Products</h4><p>ই-বুক, AI সফটওয়্যার, অনলাইন সেবা, টেমপ্লেট ও ডিজিটাল শিক্ষাসামগ্রী।</p><span class="coming">Verified links coming soon</span></div></div>
@@ -148,6 +165,37 @@ header nav{order:3;display:flex;justify-content:center;flex-wrap:wrap;width:100%
 <section id="about"><div class="wrap about-grid"><div><div class="eyebrow">WHO WE ARE</div><h2 class="en">About This Platform</h2><h2 class="bn block">আমাদের সম্পর্কে</h2><p class="en">Free Digital Book & AI Future Marketplace is an educational platform focused on accessible digital books, practical learning and helpful AI resources. We aim to publish original content in English and Bengali and make useful technology easier to understand.</p><p class="bn block">Free Digital Book & AI Future Marketplace একটি শিক্ষামূলক প্ল্যাটফর্ম। এখানে সহজলভ্য ডিজিটাল বই, ব্যবহারিক শিক্ষা এবং উপকারী AI রিসোর্স তুলে ধরার লক্ষ্য রয়েছে। আমরা বাংলা ও ইংরেজিতে নিজস্ব কনটেন্ট প্রকাশ করতে চাই।</p></div><aside class="note"><strong>Affiliate disclosure</strong><p>Some links on this website may be affiliate links in the future. If you buy through a clearly identified affiliate link, the site may earn a commission at no extra cost to you. We aim to recommend relevant products honestly.</p><p class="bn block">ভবিষ্যতে এই ওয়েবসাইটের কিছু লিংক অ্যাফিলিয়েট লিংক হতে পারে। চিহ্নিত অ্যাফিলিয়েট লিংকের মাধ্যমে কিনলে আপনার অতিরিক্ত খরচ ছাড়াই সাইট কমিশন পেতে পারে।</p></aside></div></section>
 <section id="contact"><div class="wrap"><div class="eyebrow">GET IN TOUCH</div><h2 class="en">Contact</h2><h2 class="bn block">যোগাযোগ</h2><p class="en" style="color:var(--muted)">For questions, suggestions or collaboration, please use your preferred contact email. The site owner should replace this placeholder before publishing: <strong>your-email@example.com</strong>.</p><p class="bn block" style="color:var(--muted)">প্রশ্ন, পরামর্শ বা সহযোগিতার জন্য যোগাযোগের ইমেইল ঠিকানা এখানে বসাতে হবে। প্রকাশের আগে <strong>your-email@example.com</strong> পরিবর্তন করুন।</p></div></section>
 </main>
+
+<div class="upload-modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+ <div class="upload-dialog">
+  <div class="upload-dialog-head"><div><div class="eyebrow">CREATOR DASHBOARD</div><h2 id="uploadTitle">＋ Upload Center</h2></div><button class="upload-close" id="closeUpload" type="button" aria-label="Close">×</button></div>
+  <strong>What would you like to upload?</strong>
+  <div class="upload-types" role="group" aria-label="Choose upload type">
+   <button class="upload-type active" type="button" data-kind="book"><span>📚</span><span>Book<small>PDF / EPUB e-book</small></span></button>
+   <button class="upload-type" type="button" data-kind="product"><span>💎</span><span>Digital Product<small>Templates, software, files</small></span></button>
+   <button class="upload-type" type="button" data-kind="course"><span>🎓</span><span>Online Course<small>Video lessons and materials</small></span></button>
+   <button class="upload-type" type="button" data-kind="bookcourse"><span>📖</span><span>Book + Course<small>Attach a course to a book</small></span></button>
+  </div>
+  <form id="creatorUploadForm" class="upload-form">
+   <div class="upload-field"><label for="contentTitle">Title / Name *</label><input id="contentTitle" required maxlength="120" placeholder="Enter title or product name"></div>
+   <div class="upload-field"><label for="contentCategory">Category *</label><select id="contentCategory" required><option value="">Choose a category</option><option>Education</option><option>Technology & AI</option><option>Business</option><option>Story & Literature</option><option>Design</option><option>Software & Development</option><option>Marketing</option><option>Other</option></select></div>
+   <div class="upload-field"><label for="contentLanguage">Language</label><select id="contentLanguage"><option>English</option><option>বাংলা</option><option>Other</option></select></div>
+   <div class="upload-field"><label for="creatorName">Author / Creator</label><input id="creatorName" placeholder="Your name"></div>
+   <div class="upload-field full"><label for="contentDescription">Description *</label><textarea id="contentDescription" required maxlength="1500" placeholder="Describe what readers or learners will get"></textarea></div>
+   <div class="upload-field full"><label id="mainFileLabel" for="contentFile">Upload book file (PDF / EPUB) *</label><input id="contentFile" type="file" accept=".pdf,.epub" required></div>
+   <div class="upload-field full" id="courseFileWrap" hidden><label for="courseFile">Course files (video, PDF, audio or ZIP)</label><input id="courseFile" type="file" accept="video/*,audio/*,.pdf,.zip" multiple></div>
+   <div class="upload-field full"><label>Choose pricing</label><div class="price-choice"><button class="price-option active" type="button" data-price="free">Free</button><button class="price-option" type="button" data-price="paid">Paid</button></div></div>
+   <div class="upload-field" id="priceField" hidden><label for="contentPrice">Your price (BDT)</label><input id="contentPrice" type="number" min="1" step="1" placeholder="Enter your price"></div>
+   <div class="upload-field" id="budgetField" hidden><label for="contentBudget">Optional budget / promotion budget (BDT)</label><input id="contentBudget" type="number" min="0" step="1" placeholder="Enter budget if applicable"></div>
+   <div class="earning-status" id="earningStatus"><strong>Available Ads Earning</strong>Free content can be eligible for ad revenue sharing. Earnings depend on valid monetized views and the advertising program.</div>
+   <button class="upload-submit" type="submit">Continue to Publish</button>
+  </form>
+  <div class="upload-message" id="uploadMessage" role="status"></div>
+  <p class="tool-note">Prototype preview: this GitHub Pages site currently has no secure server for storing uploads, user accounts, payments or paying creator earnings. Selected files stay on your device; connect a backend before accepting real uploads or payments.</p>
+  <div class="creator-list" id="creatorList" aria-live="polite"></div>
+ </div>
+</div>
+
 <footer><div class="wrap foot"><span>© <span id="year"></span> Free Digital Book & AI Future Marketplace</span><span>Learn freely. Build wisely.</span><a href="#home">Back to top ↑</a></div></footer>
 <script>
 const langBn=document.getElementById('langBn');const langEn=document.getElementById('langEn');
@@ -207,6 +255,35 @@ filterBooks('all');
 const booksMenuButton=document.getElementById('booksMenuButton');const booksDropdown=document.getElementById('booksDropdown');
 booksMenuButton.addEventListener('click',()=>{booksDropdown.hidden=!booksDropdown.hidden;booksMenuButton.setAttribute('aria-expanded',String(!booksDropdown.hidden));});
 document.addEventListener('click',event=>{if(!event.target.closest('.nav-dropdown')){booksDropdown.hidden=true;booksMenuButton.setAttribute('aria-expanded','false');}});
+
+
+/* Upload Center prototype interactions */
+(()=>{
+ const modal=document.getElementById('uploadModal');if(!modal)return;
+ const form=document.getElementById('creatorUploadForm');
+ const typeButtons=[...document.querySelectorAll('.upload-type')];
+ const priceButtons=[...document.querySelectorAll('.price-option')];
+ const title=document.getElementById('contentTitle'),file=document.getElementById('contentFile');
+ const fileLabel=document.getElementById('mainFileLabel'),courseWrap=document.getElementById('courseFileWrap');
+ const priceField=document.getElementById('priceField'),budgetField=document.getElementById('budgetField');
+ const priceInput=document.getElementById('contentPrice'),status=document.getElementById('earningStatus');
+ const message=document.getElementById('uploadMessage'),list=document.getElementById('creatorList');
+ let kind='book',pricing='free';
+ const labels={book:['Upload book file (PDF / EPUB) *','.pdf,.epub'],product:['Upload product file (ZIP, PDF, images or other files) *','.zip,.pdf,.png,.jpg,.jpeg,.svg'],course:['Upload course preview or main file (video / PDF) *','video/*,audio/*,.pdf,.zip'],bookcourse:['Upload book file (PDF / EPUB) *','.pdf,.epub']};
+ function open(){modal.classList.add('open');document.body.style.overflow='hidden';}
+ function close(){modal.classList.remove('open');document.body.style.overflow='';}
+ document.getElementById('openUpload').addEventListener('click',open);
+ document.getElementById('courseUpload').addEventListener('click',()=>{chooseKind('course');open();});
+ document.getElementById('closeUpload').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
+ function chooseKind(k){kind=k;typeButtons.forEach(b=>b.classList.toggle('active',b.dataset.kind===k));fileLabel.textContent=labels[k][0];file.accept=labels[k][1];file.required=true;courseWrap.hidden=!(k==='course'||k==='bookcourse');document.getElementById('courseFile').required=false;}
+ typeButtons.forEach(b=>b.addEventListener('click',()=>chooseKind(b.dataset.kind)));
+ function choosePrice(p){pricing=p;priceButtons.forEach(b=>b.classList.toggle('active',b.dataset.price===p));const paid=p==='paid';priceField.hidden=!paid;priceInput.required=paid;budgetField.hidden=!paid;status.classList.toggle('paid',paid);status.innerHTML=paid?'<strong>No Ads</strong>Paid content will not be monetized with display ads. Buyers pay the price you set.':'<strong>Available Ads Earning</strong>Free content can be eligible for ad revenue sharing. Earnings depend on valid monetized views and the advertising program.';}
+ priceButtons.forEach(b=>b.addEventListener('click',()=>choosePrice(b.dataset.price)));
+ form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const item={title:title.value.trim(),kind,pricing,price:pricing==='paid'?priceInput.value:'Free',category:document.getElementById('contentCategory').value,created:new Date().toLocaleString()};const card=document.createElement('div');card.className='creator-item';const strong=document.createElement('strong');strong.textContent=item.title;const small=document.createElement('small');small.textContent=item.kind+' • '+item.category+' • '+item.price+' • '+(pricing==='free'?'Available Ads Earning':'No Ads');card.append(strong,small);list.prepend(card);message.style.display='block';message.textContent='Your upload details are ready in this browser preview. To publish files publicly, connect secure file storage and a backend.';});
+ chooseKind('book');choosePrice('free');
+})();
 
 </script>
 </body>
