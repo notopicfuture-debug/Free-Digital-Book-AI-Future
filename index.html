@@ -42,9 +42,18 @@ section{padding:65px 0}.section-head{margin-bottom:25px}.section-head h2{font-si
 .nav-dropdown{position:relative}.nav-book-button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:8px 2px}.nav-book-button:hover,.nav-book-button[aria-expanded="true"]{color:var(--cyan)}
 .books-dropdown{position:absolute;top:calc(100% + 13px);left:0;z-index:50;width:245px;padding:8px;background:#14243a;border:1px solid #38516d;border-radius:14px;box-shadow:0 16px 38px #0008}
 .books-dropdown[hidden]{display:none}.books-dropdown button{display:block;width:100%;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:var(--text);text-align:left;font:600 13px/1.35 system-ui;cursor:pointer}.books-dropdown button:hover{background:#25445b;color:#75ead9}
-.book-category-panel{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 22px}
-.book-category-chip{border:1px solid #3a536e;border-radius:999px;padding:9px 14px;background:#15243a;color:#dceaff;font:600 12px system-ui;cursor:pointer;transition:.2s}
-.book-category-chip:hover,.book-category-chip.active{background:linear-gradient(110deg,#167f83,#4059a8);border-color:#70e3d4;color:white;box-shadow:0 5px 18px #1b9c9850}
+.book-category-panel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin:0 0 22px}
+.book-category-chip{min-width:0;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px 7px;border:1px solid #354b69;border-radius:13px;background:linear-gradient(145deg,#172b43,#111d31);color:#e8f1ff;font:700 12px/1.3 system-ui;text-align:center;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.book-category-chip:before{content:"";width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-size:22px;line-height:1;background:var(--category-bg);box-shadow:inset 0 0 0 1px var(--category-border);content:attr(data-icon)}
+.book-category-chip[data-book-category="all"]{--category-bg:linear-gradient(135deg,#245a70,#263b75);--category-border:#4d8ca4}
+.book-category-chip[data-book-category="digital"]{--category-bg:linear-gradient(135deg,#176b77,#244b8b);--category-border:#4ca9b4}
+.book-category-chip[data-book-category="ai"]{--category-bg:linear-gradient(135deg,#5540a0,#263d83);--category-border:#8975e8}
+.book-category-chip[data-book-category="islamic"]{--category-bg:linear-gradient(135deg,#17694f,#245b65);--category-border:#52b995}
+.book-category-chip[data-book-category="story"]{--category-bg:linear-gradient(135deg,#8a4d35,#703b68);--category-border:#d58a69}
+.book-category-chip[data-book-category="learning"]{--category-bg:linear-gradient(135deg,#805b20,#74416c);--category-border:#d9ad57}
+.book-category-chip:hover,.book-category-chip.active{transform:translateY(-3px);border-color:#70e3d4;box-shadow:0 7px 20px #1b9c9840;background:linear-gradient(145deg,#203d58,#172a43);color:#fff}
+@media(max-width:850px){.book-category-panel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.book-category-panel{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.book-category-chip{min-height:92px;padding:9px 5px;font-size:11px}.book-category-chip:before{width:36px;height:36px;font-size:19px}}
 #bookGrid .card{position:relative;overflow:hidden;background:linear-gradient(145deg,#182d48,#17213a 70%,#242344);border-color:#344c70}
 #bookGrid .card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#55e0ce,#648cff,#bd83ef,#ffbf69)}
 #bookGrid .card:nth-child(5n+1) .icon{color:#72e5d5}#bookGrid .card:nth-child(5n+2) .icon{color:#a995ff}#bookGrid .card:nth-child(5n+3) .icon{color:#ffbd72}
@@ -52,7 +61,7 @@ section{padding:65px 0}.section-head{margin-bottom:25px}.section-head h2{font-si
 #bookEmpty{display:none;padding:28px;text-align:center;border:1px dashed #52708e;border-radius:15px;background:#14243a;color:#c7d8ee}
 #bookEmpty strong{display:block;color:#fff;font-size:18px;margin-bottom:5px}
 @media(max-width:850px){.nav-dropdown{order:0}.books-dropdown{left:auto;right:-95px;top:calc(100% + 8px)}}
-@media(max-width:560px){.books-dropdown{position:fixed;top:125px;left:4%;right:4%;width:92%;max-height:65vh;overflow:auto}.book-category-chip{padding:8px 10px;font-size:11px}}
+@media(max-width:560px){.books-dropdown{position:fixed;top:125px;left:4%;right:4%;width:92%;max-height:65vh;overflow:auto}}
 
 </style>
 </head>
@@ -81,7 +90,7 @@ section{padding:65px 0}.section-head{margin-bottom:25px}.section-head h2{font-si
 </div></section>
 <section id="books"><div class="wrap"><div class="section-head"><div class="eyebrow">THE DIGITAL LIBRARY</div><h2 class="en">Free Digital Books</h2><h2 class="bn block">বিনামূল্যে ডিজিটাল বই</h2><p class="en">Learning resources for curious minds. Download links will appear when each book is published.</p><p class="bn block">জানতে আগ্রহী পাঠকদের জন্য শেখার উপকরণ। বই প্রকাশিত হলে ডাউনলোড লিংক যোগ করা হবে।</p></div>
 <div class="book-language-chooser" aria-label="Choose book language"><button class="book-language-button active" type="button" data-book-language="bn">🇧🇩 বাংলা বই</button><button class="book-language-button" type="button" data-book-language="en">🇬🇧 English Books</button></div>
-<div class="book-category-panel" aria-label="Book categories"><button class="book-category-chip active" type="button" data-book-category="all" data-label-bn="📚 সব বই" data-label-en="📚 All Books">📚 সব বই</button><button class="book-category-chip" type="button" data-book-category="digital" data-label-bn="📘 ডিজিটাল বই" data-label-en="📘 Digital Books">📘 ডিজিটাল বই</button><button class="book-category-chip" type="button" data-book-category="ai" data-label-bn="🤖 এআই ফিউচার বই" data-label-en="🤖 AI Future Books">🤖 এআই ফিউচার বই</button><button class="book-category-chip" type="button" data-book-category="islamic" data-label-bn="🕌 ইসলামিক বই" data-label-en="🕌 Islamic Books">🕌 ইসলামিক বই</button><button class="book-category-chip" type="button" data-book-category="story" data-label-bn="📖 গল্পের বই" data-label-en="📖 Story Books">📖 গল্পের বই</button><button class="book-category-chip" type="button" data-book-category="learning" data-label-bn="🎓 শিক্ষণীয় বই" data-label-en="🎓 Educational Books">🎓 শিক্ষণীয় বই</button></div>
+<div class="book-category-panel" aria-label="Book categories"><button class="book-category-chip active" type="button" data-book-category="all" data-icon="📚" data-label-bn="সব বই" data-label-en="All Books">সব বই</button><button class="book-category-chip" type="button" data-book-category="digital" data-icon="📘" data-label-bn="ডিজিটাল বই" data-label-en="Digital Books">ডিজিটাল বই</button><button class="book-category-chip" type="button" data-book-category="ai" data-icon="🤖" data-label-bn="এআই ফিউচার বই" data-label-en="AI Future Books">এআই ফিউচার বই</button><button class="book-category-chip" type="button" data-book-category="islamic" data-icon="🕌" data-label-bn="ইসলামিক বই" data-label-en="Islamic Books">ইসলামিক বই</button><button class="book-category-chip" type="button" data-book-category="story" data-icon="📖" data-label-bn="গল্পের বই" data-label-en="Story Books">গল্পের বই</button><button class="book-category-chip" type="button" data-book-category="learning" data-icon="🎓" data-label-bn="শিক্ষণীয় বই" data-label-en="Educational Books">শিক্ষণীয় বই</button></div>
 <input class="searchbar" id="bookSearch" type="search" placeholder="বইয়ের নাম বা বিষয় লিখে খুঁজুন..." aria-label="Search books">
 <div class="grid" id="bookGrid">
 <article class="card searchable-book" data-lang="en" data-category="ai"><div class="icon">📘</div><span class="tag">AI • BEGINNER</span><h3>AI Future: A Beginner’s Guide</h3><p>Understand artificial intelligence, everyday uses and the skills shaping tomorrow.</p><span class="more">Coming soon</span></article>
