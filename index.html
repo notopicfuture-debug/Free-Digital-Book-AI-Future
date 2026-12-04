@@ -63,11 +63,21 @@ section{padding:65px 0}.section-head{margin-bottom:25px}.section-head h2{font-si
 @media(max-width:850px){.nav-dropdown{order:0}.books-dropdown{left:auto;right:-95px;top:calc(100% + 8px)}}
 @media(max-width:560px){.books-dropdown{position:fixed;top:125px;left:4%;right:4%;width:92%;max-height:65vh;overflow:auto}}
 
+
+/* Larger, complete and responsive website brand */
+.brand{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;flex:0 1 auto;min-width:0;max-width:100%;padding:9px 16px 9px 10px;border:1px solid #31556a;border-radius:15px;background:linear-gradient(110deg,#173b48dd,#1b2d50dd);box-shadow:0 5px 20px #0003;white-space:normal;font-size:20px;line-height:1.2;overflow:hidden}
+.brand::after{content:"✦";position:absolute;z-index:-1;right:10px;top:50%;transform:translateY(-50%);font-size:76px;line-height:1;color:#65e2d0;opacity:.09;pointer-events:none}
+.brand-mark{flex:0 0 42px;width:42px;height:42px;margin:0;border-radius:13px;font-size:25px}
+.brand-name{display:block;min-width:0}
+.brand-market{color:var(--gold)}
+@media(max-width:850px){.nav{align-items:center}.brand{font-size:17px;max-width:calc(100% - 75px)}.brand-mark{flex-basis:38px;width:38px;height:38px}}
+@media(max-width:560px){.nav{gap:9px}.brand{font-size:14px;line-height:1.25;padding:8px 10px 8px 8px;max-width:calc(100% - 62px);border-radius:12px}.brand-mark{flex-basis:32px;width:32px;height:32px;font-size:20px}.brand::after{font-size:60px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#home"><span class="brand-mark" aria-label="Free Digital Book and AI Future logo">✦</span> Free Digital Book <span class="amp">&</span> AI Future</a>
+<a class="brand" href="#home" aria-label="Free Digital Book and AI Future Marketplace"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">Free Digital Book <span class="amp">&</span> AI Future <span class="brand-market">Marketplace</span></span></a>
 <nav aria-label="Main navigation"><a href="#home">Home</a><div class="nav-dropdown"><button class="nav-book-button" id="booksMenuButton" type="button" aria-expanded="false" aria-controls="booksDropdown">Books <span>▾</span></button><div class="books-dropdown" id="booksDropdown" hidden><strong class="book-menu-title">Choose book language / বইয়ের ভাষা বেছে নিন</strong><button type="button" data-book-language="bn">🇧🇩 বাংলা বই</button><button type="button" data-book-language="en">🇬🇧 English Books</button></div></div><a href="#tools">AI Tools</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <button class="lang" id="langBtn" type="button" aria-label="Switch language">বাংলা</button>
 </div></header>
