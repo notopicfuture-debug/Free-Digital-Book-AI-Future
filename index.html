@@ -73,13 +73,27 @@ section{padding:65px 0}.section-head{margin-bottom:25px}.section-head h2{font-si
 @media(max-width:850px){.nav{align-items:center}.brand{flex-basis:350px;width:min(100%,350px);min-height:74px;font-size:17px;max-width:calc(100% - 75px)}.brand-mark{flex-basis:38px;width:38px;height:38px}.brand::after{font-size:100px}}
 @media(max-width:560px){.nav{gap:9px}.brand{flex-basis:calc(100% - 62px);width:calc(100% - 62px);min-height:68px;font-size:14px;line-height:1.25;padding:8px 10px;border-radius:12px}.brand-mark{flex-basis:32px;width:32px;height:32px;font-size:20px}.brand::after{font-size:88px}}
 
+/* Centered brand at top with a two-sided language selector underneath */
+header .nav{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:15px 0 12px}
+header .brand{align-self:center;flex:none;width:min(100%,520px);max-width:100%;min-height:92px;justify-content:center;text-align:center}
+header .brand::after{left:50%;right:auto;top:50%;transform:translate(-50%,-50%);font-size:128px}
+header .language-switch{display:flex;align-items:center;justify-content:center;gap:0;width:min(100%,300px);min-height:48px;padding:5px 9px;border:1px solid #31556a;border-radius:14px;background:linear-gradient(110deg,#14263b,#172c43);box-shadow:0 5px 18px #0003}
+header .language-option{flex:1;min-width:0;border:0;border-radius:9px;padding:9px 12px;background:transparent;color:var(--muted);font:700 15px/1.2 inherit;cursor:pointer;transition:background .2s,color .2s}
+header .language-option.active{background:linear-gradient(135deg,#65e2d0,#a2e9db);color:#08201f;box-shadow:0 2px 9px #65e2d033}
+header .language-divider{display:flex;align-items:center;gap:5px;color:var(--cyan);padding:0 5px}
+header .language-divider span{display:block;width:13px;height:1px;background:#65e2d0aa}
+header .language-divider b{font-size:21px;line-height:1;font-weight:600}
+header nav{order:3;display:flex;justify-content:center;flex-wrap:wrap;width:100%;gap:20px;padding:5px 0 2px}
+@media(max-width:850px){header .nav{padding:12px 0;gap:10px}header .brand{width:min(100%,460px);min-height:80px;font-size:17px}header .brand::after{font-size:112px}header nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;gap:17px;padding:5px 0}header nav a{white-space:nowrap}}
+@media(max-width:560px){header .brand{width:100%;min-height:72px;font-size:14px;padding:8px 10px}header .brand::after{font-size:92px}header .language-switch{width:min(100%,270px);min-height:44px}header .language-option{font-size:14px;padding:8px 10px}header .language-divider span{width:10px}header nav{gap:15px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home" aria-label="Free Digital Book and AI Future Marketplace"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">Free Digital Book <span class="amp">&</span> AI Future <span class="brand-market">Marketplace</span></span></a>
 <nav aria-label="Main navigation"><a href="#home">Home</a><div class="nav-dropdown"><button class="nav-book-button" id="booksMenuButton" type="button" aria-expanded="false" aria-controls="booksDropdown">Books <span>▾</span></button><div class="books-dropdown" id="booksDropdown" hidden><strong class="book-menu-title">Choose book language / বইয়ের ভাষা বেছে নিন</strong><button type="button" data-book-language="bn">🇧🇩 বাংলা বই</button><button type="button" data-book-language="en">🇬🇧 English Books</button></div></div><a href="#tools">AI Tools</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<button class="lang" id="langBtn" type="button" aria-label="Switch language">বাংলা</button>
+<div class="language-switch" role="group" aria-label="Choose website language"><button class="language-option active" id="langBn" type="button" aria-pressed="true">বাংলা</button><span class="language-divider" aria-hidden="true"><span></span><b>⇄</b><span></span></span><button class="language-option" id="langEn" type="button" aria-pressed="false">English</button></div>
 </div></header>
 <section class="marketplace" aria-label="Marketplace categories"><div class="wrap"><div class="marketplace-head"><h2 class="en">Explore Marketplace</h2><h2 class="bn block">মার্কেটপ্লেস বিভাগসমূহ</h2><p class="en">Choose a category to explore</p><p class="bn">আপনার পছন্দের বিভাগ বেছে নিন</p></div><div class="category-grid">
 <a class="category-tile" href="#home"><span class="category-logo">🚀</span><strong>AI Future</strong><small>Ideas & trends</small></a>
@@ -136,8 +150,9 @@ section{padding:65px 0}.section-head{margin-bottom:25px}.section-head h2{font-si
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> Free Digital Book & AI Future Marketplace</span><span>Learn freely. Build wisely.</span><a href="#home">Back to top ↑</a></div></footer>
 <script>
-const langBtn=document.getElementById('langBtn');
-langBtn.addEventListener('click',()=>{document.body.classList.toggle('bengali');const isBn=document.body.classList.contains('bengali');langBtn.textContent=isBn?'English':'বাংলা';document.documentElement.lang=isBn?'bn':'en';});
+const langBn=document.getElementById('langBn');const langEn=document.getElementById('langEn');
+function setSiteLanguage(isBn){document.body.classList.toggle('bengali',isBn);document.documentElement.lang=isBn?'bn':'en';langBn.classList.toggle('active',isBn);langEn.classList.toggle('active',!isBn);langBn.setAttribute('aria-pressed',String(isBn));langEn.setAttribute('aria-pressed',String(!isBn));}
+langBn.addEventListener('click',()=>setSiteLanguage(true));langEn.addEventListener('click',()=>setSiteLanguage(false));
 document.getElementById('year').textContent=new Date().getFullYear();
 function addSearch(inputId,cardSelector){const input=document.getElementById(inputId);input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();document.querySelectorAll(cardSelector).forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q);});});}
 addSearch('toolSearch','.searchable-tool');
