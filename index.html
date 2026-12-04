@@ -151,8 +151,49 @@ header nav{order:3;display:flex;justify-content:center;flex-wrap:wrap;width:100%
 <footer><div class="wrap foot"><span>© <span id="year"></span> Free Digital Book & AI Future Marketplace</span><span>Learn freely. Build wisely.</span><a href="#home">Back to top ↑</a></div></footer>
 <script>
 const langBn=document.getElementById('langBn');const langEn=document.getElementById('langEn');
-function setSiteLanguage(isBn){document.body.classList.toggle('bengali',isBn);document.documentElement.lang=isBn?'bn':'en';langBn.classList.toggle('active',isBn);langEn.classList.toggle('active',!isBn);langBn.setAttribute('aria-pressed',String(isBn));langEn.setAttribute('aria-pressed',String(!isBn));}
-langBn.addEventListener('click',()=>setSiteLanguage(true));langEn.addEventListener('click',()=>setSiteLanguage(false));
+function setSiteLanguage(isBn){
+ document.body.classList.toggle('bengali',isBn);document.documentElement.lang=isBn?'bn':'en';
+ langBn.classList.toggle('active',isBn);langEn.classList.toggle('active',!isBn);
+ langBn.setAttribute('aria-pressed',String(isBn));langEn.setAttribute('aria-pressed',String(!isBn));
+ const set=(selector,bn,en)=>{const el=document.querySelector(selector);if(el)el.textContent=isBn?bn:en;};
+ const setAll=(selector,bn,en)=>document.querySelectorAll(selector).forEach(el=>el.textContent=isBn?bn:en);
+ const nav=[['header nav>a:nth-of-type(1)','হোম','Home'],['#booksMenuButton','বই','Books'],['header nav>a[href="#tools"]','এআই টুলস','AI Tools'],['header nav>a[href="#products"]','পণ্য','Products'],['header nav>a[href="#about"]','আমাদের সম্পর্কে','About'],['header nav>a[href="#contact"]','যোগাযোগ','Contact']];
+ nav.forEach(([q,b,e])=>set(q,b,e));
+ const categories=[
+  ['.category-tile:nth-child(1) strong','এআই ভবিষ্যৎ','AI Future'],['.category-tile:nth-child(1) small','ধারণা ও প্রবণতা','Ideas & trends'],
+  ['.category-tile:nth-child(2) strong','এআই টুলস','AI Tools'],['.category-tile:nth-child(2) small','টুল দেখুন','Explore tools'],
+  ['.category-tile:nth-child(3) strong','ডিজিটাল পণ্য','Digital Products'],['.category-tile:nth-child(3) small','টেমপ্লেট ও আরও','Templates & more'],
+  ['.category-tile:nth-child(4) strong','বিনামূল্যে বই','Free Books'],['.category-tile:nth-child(4) small','পড়ুন ও শিখুন','Read & learn'],
+  ['.category-tile:nth-child(5) strong','ই-বুক','eBooks'],['.category-tile:nth-child(5) small','ডিজিটাল লাইব্রেরি','Digital library'],
+  ['.category-tile:nth-child(6) strong','এআই সফটওয়্যার','AI Software'],['.category-tile:nth-child(6) small','স্মার্ট সফটওয়্যার','Smart software'],
+  ['.category-tile:nth-child(7) strong','অ্যাফিলিয়েট','Affiliate'],['.category-tile:nth-child(7) small','প্রস্তাবিত','Recommended'],
+  ['.category-tile:nth-child(8) strong','এআই শিক্ষা','AI Learning'],['.category-tile:nth-child(8) small','দক্ষতা শিখুন','Learn skills']];
+ categories.forEach(([q,b,e])=>set(q,b,e));
+ set('#toolSearch','এআই টুল খুঁজুন...','Search AI tools...');
+ const toolCopy=[
+  ['AI সহকারী','প্রশ্ন করুন, আইডিয়া তৈরি করুন, লিখুন, শিখুন এবং এআই দিয়ে কাজ করুন।','AI ASSISTANT','Ask questions, brainstorm ideas, write, learn and work with AI.','অফিশিয়াল ওয়েবসাইট ↗','Official website ↗'],
+  ['ডিজাইন','প্রেজেন্টেশন, সামাজিক মাধ্যমের পোস্ট, ডকুমেন্ট ও ভিজ্যুয়াল ডিজাইন তৈরি করুন।','ডিজাইন','Create presentations, social posts, documents and visual designs.','অফিশিয়াল ওয়েবসাইট ↗','Official website ↗'],
+  ['লেখালেখি','লেখার স্পষ্টতা, বানান, ব্যাকরণ ও ভাষার ধরন উন্নত করতে সহায়তা করে।','লেখালেখি','Writing assistance for clarity, spelling, grammar and tone.','অফিশিয়াল ওয়েবসাইট ↗','Official website ↗'],
+  ['উৎপাদনশীলতা','নোট, প্রজেক্ট, ডকুমেন্ট এবং দলের জ্ঞান গুছিয়ে রাখুন।','উৎপাদনশীলতা','Organize notes, projects, documents and team knowledge.','অফিশিয়াল ওয়েবসাইট ↗','Official website ↗'],
+  ['ছবি তৈরি','সৃজনশীল ছবি ও ডিজাইন তৈরির জেনারেটিভ এআই সুবিধা ব্যবহার করুন।','ছবি তৈরি','Explore generative AI features for creative image and design workflows.','অফিশিয়াল ওয়েবসাইট ↗','Official website ↗'],
+  ['স্বয়ংক্রিয়করণ','বিভিন্ন অ্যাপ যুক্ত করুন এবং বারবার করতে হয় এমন কাজ স্বয়ংক্রিয় করুন।','স্বয়ংক্রিয়করণ','Connect apps and automate repetitive tasks and workflows.','অফিশিয়াল ওয়েবসাইট ↗','Official website ↗']
+ ];
+ document.querySelectorAll('.searchable-tool').forEach((card,i)=>{const d=toolCopy[i];if(!d)return;card.querySelector('.tag').textContent=isBn?d[0]:d[2];card.querySelector('p').textContent=isBn?d[1]:d[3];card.querySelector('.more').textContent=isBn?d[4]:d[5];});
+ setAll('.tool-note','বাহ্যিক লিংকগুলো সংশ্লিষ্ট প্রতিষ্ঠানের অফিসিয়াল ওয়েবসাইটে নিয়ে যাবে। পণ্যের নাম তাদের নিজ নিজ মালিকের সম্পত্তি।','External links open the providers’ official websites. Product names belong to their respective owners.');
+ set('.banner .btn','আমাদের লক্ষ্য','Our Mission');
+ set('.group-box:first-child h3','🇧🇩 বাংলাদেশ','🇧🇩 Bangladesh');set('.group-box:last-child h3','🌍 আন্তর্জাতিক','🌍 International');
+ document.querySelectorAll('.group-box .mini-item h4').forEach(el=>el.textContent=isBn?'ডিজিটাল পণ্য':'Digital Products');
+ document.querySelectorAll('.group-box .coming').forEach(el=>el.textContent=isBn?'যাচাইকৃত লিংক শিগগিরই':'Verified links coming soon');
+ set('.group-box:first-child .mini-item p','ই-বুক, এআই সফটওয়্যার, অনলাইন সেবা, টেমপ্লেট ও ডিজিটাল শিক্ষাসামগ্রী।','eBooks, AI software, online services, templates and digital learning resources.');
+ set('.group-box:last-child .mini-item p','এআই প্ল্যাটফর্ম, ব্যবসায়িক সফটওয়্যার, উৎপাদনশীলতার টুল, ই-বুক ও টেমপ্লেট।','AI platforms, business software, productivity tools, eBooks and templates.');
+ setAll('#products .tool-note','অ্যাফিলিয়েট লিংক থাকলে তা স্পষ্টভাবে চিহ্নিত করা হবে। উপরের সাধারণ অফিসিয়াল টুল লিংকগুলো কোনো অ্যাফিলিয়েট সম্পর্ক বোঝায় না।','We will clearly label affiliate links. No affiliate relationship is implied by the ordinary official tool links above.');
+ set('.about-grid .eyebrow','আমরা কারা','WHO WE ARE');set('#contact .eyebrow','যোগাযোগ করুন','GET IN TOUCH');
+ set('footer .foot span:last-child','মুক্তভাবে শিখুন। বিচক্ষণভাবে গড়ুন।','Learn freely. Build wisely.');
+ set('footer .foot a','উপরে ফিরে যান ↑','Back to top ↑');
+ const year=document.getElementById('bookSearch');if(year)year.placeholder=isBn?'বইয়ের নাম বা বিষয় লিখে খুঁজুন...':'Search books by title or topic...';
+ const ts=document.getElementById('toolSearch');if(ts)ts.placeholder=isBn?'এআই টুল খুঁজুন...':'Search AI tools...';
+}
+langBn.addEventListener('click',()=>setSiteLanguage(true));langEn.addEventListener('click',()=>setSiteLanguage(false));setSiteLanguage(true);
 document.getElementById('year').textContent=new Date().getFullYear();
 function addSearch(inputId,cardSelector){const input=document.getElementById(inputId);input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();document.querySelectorAll(cardSelector).forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q);});});}
 addSearch('toolSearch','.searchable-tool');
